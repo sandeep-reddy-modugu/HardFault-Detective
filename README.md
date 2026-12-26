@@ -1,4 +1,4 @@
-# faultline
+# HardFault Detective
 
 Explains ARM Cortex-M crashes. When your firmware ends up in `HardFault_Handler`, faultline
 reads the crash data through your debugger and tells you where it crashed, the likely cause
@@ -119,8 +119,7 @@ resets, `NMI_Handler` or `SecureFault_Handler`.
 
 ## Limits
 
-- `logger.gdb` needs a Cortex-M3 or higher and a connected debugger. Cortex-M0 and M0+ do not
-  have the fault status registers it reads.
+- `logger.gdb` needs a Cortex-M3 or higher and a connected debugger. Cortex-M0 and M0+ are experimental.
 - The fault type comes from the chip, but the likely cause is a rule-based guess.
 - The call path is guessed from the stack, so it may contain old entries or miss some.
 - With compiler optimization, the line can be off by a line or two.
