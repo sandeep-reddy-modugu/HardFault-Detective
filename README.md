@@ -112,10 +112,6 @@ resets, `NMI_Handler` or `SecureFault_Handler`.
 - **"The chip is not stopped inside a fault handler":** your handler may be calling other
   functions. Before the crash, type `break *HardFault_Handler` in the GDB console, then
   resume. Load `logger.gdb` when it stops there.
-- **"Invalid write, reported late":** on Cortex-M3/M4, add this line at the start of `main()`
-  while debugging to get the exact location:
-
-      *(volatile uint32_t *)0xE000E008 |= 2;
 
 - **Dividing by zero does not crash:** by default, integer division by zero returns 0. To make
   it crash, add `SCB->CCR |= SCB_CCR_DIV_0_TRP_Msk;`
@@ -134,8 +130,6 @@ resets, `NMI_Handler` or `SecureFault_Handler`.
 `pytest` is included in the requirements:
 
     python -m pytest
-
-Some tests currently fail because they expect values from an earlier version of `tests/crash.log`.
 
 ## Files
 
